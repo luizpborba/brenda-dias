@@ -161,7 +161,9 @@
   .float{position:absolute;display:flex;align-items:center;gap:11px;background:rgba(251,250,246,.97);border:1px solid var(--line);border-radius:18px;padding:10px 15px 10px 10px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);line-height:1.25;z-index:4}
   .float b{display:block;color:var(--ink);font-size:15px;font-weight:700}
   .float img{width:38px;height:38px;object-fit:contain;flex:none}
-  .stage .float,.about figure .float{display:none}
+  .about figure .float{display:none}
+  .stage .float.a{top:-26px;right:24%}
+  .stage .float.b{bottom:28px;right:-20px}
   .stage .photo{width:54%}
 
   .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
@@ -215,7 +217,6 @@
 
   /* projeto virada */
   .program{background:var(--bg);padding-top:0}
-  .about{padding-bottom:72px}
   .prog-in{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
   .program .lead{margin-top:18px;font-size:18px;color:var(--muted);max-width:560px}
   .incl{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:12px}
@@ -392,6 +393,9 @@
     .stage .photo{position:relative;width:100%;height:auto;aspect-ratio:4/5}
     .stage .photo img{object-position:65% 30%}
     .stage .phone{display:none}
+    .stage{padding:0 0 40px}
+    .stage .float.a{top:-24px;left:8px;right:auto}
+    .stage .float.b{bottom:12px;right:8px}
     section{padding:80px 0}
     .ba{height:auto;box-shadow:none;border-radius:0;overflow:visible}
     .ba .side{position:relative;clip-path:none!important;border-radius:28px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -418,7 +422,6 @@
     .feed{gap:8px}
     .feed a{border-radius:14px}
     .contact{padding:20px 0 70px}
-    .about{padding-bottom:44px}
     .c-card{grid-template-columns:1fr;gap:28px;padding:30px 22px;border-radius:30px}
     .c-card .ctas{flex-direction:column}
     .c-card .ctas .btn{width:100%;justify-content:center}
@@ -455,7 +458,6 @@
       <li><a href="#pilares">Pilares</a></li>
       <li><a href="#antes-depois">Antes e depois</a></li>
       <li><a href="#sobre">Quem sou</a></li>
-      <li><a href="#projeto">Projeto Virada</a></li>
       <li><a href="#virada">Virada</a></li>
       <li><a href="#conteudo">Conteúdo</a></li>
     </ul>
@@ -474,7 +476,7 @@
         <div class="ctas">
           <a class="btn btn-green" href="https://www.instagram.com/brendaah_diass/" target="_blank" rel="noopener">Me acompanhe no Instagram
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#projeto">Projeto Virada · 14 dias</a>
+          <a class="btn btn-ghost" href="#virada">Conheça a Virada</a>
         </div>
         <div class="people">
           <span class="av"><img src="img/brenda-hero.webp" alt=""></span>
@@ -681,46 +683,6 @@
     </div>
   </section>
 
-  <!-- ===== PROJETO VIRADA (acompanhamento) ===== -->
-  <section class="program" id="projeto">
-    <div class="wrap prog-in">
-      <div class="reveal">
-        <span class="badge">Acompanhamento comigo</span>
-        <h2 class="h2">Projeto Virada: <span class="soft">14 dias para sair do automático.</span></h2>
-        <p class="lead">Um acompanhamento para você parar de viver no piloto automático e começar a construir uma rotina com intenção. Eu te pego pela mão e mostro o caminho, um passo por dia.</p>
-        <ul class="incl">
-          <li><img src="img/ico/goal-organize_routine.webp" alt=""><div><b>14 dias guiados</b><span>Um roteiro claro, do primeiro passo até a rotina andando sozinha.</span></div></li>
-          <li><img src="img/ico/goal-focus.webp" alt=""><div><b>2 encontros ao vivo comigo</b><span>Para alinhar o caminho, tirar dúvidas e ajustar o que precisar.</span></div></li>
-          <li><img src="img/ico/goal-discipline.webp" alt=""><div><b>Desafios diários</b><span>Pequenas ações, do tamanho do seu dia, para criar constância.</span></div></li>
-          <li><img src="img/ico/goal-healthy_habits.webp" alt=""><div><b>Grupo fechado</b><span>Gente caminhando junto, com apoio e sem julgamento.</span></div></li>
-          <li><img src="img/virada-icon.webp" alt=""><div><b>Virada como ferramenta</b><span>Seus hábitos, lembretes e progresso organizados no app.</span></div></li>
-        </ul>
-        <div class="cta">
-          <a class="btn btn-green" href="https://ig.me/m/brendaah_diass" target="_blank" rel="noopener">Quero participar
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <span class="note-s">Me chama no direct para saber como entrar.</span>
-        </div>
-      </div>
-      <div class="ticket reveal" aria-hidden="true">
-        <div class="t-top">
-          <img src="img/brenda-avatar.webp" alt="">
-          <div><b>Projeto Virada</b><span>com Brenda Dias</span></div>
-          <em>14 dias</em>
-        </div>
-        <div class="days">
-          <i class="d done">1</i><i class="d done">2</i><i class="d done">3</i><i class="d done">4</i><i class="d done">5</i><i class="d now">6</i><i class="d">7</i>
-          <i class="d">8</i><i class="d">9</i><i class="d">10</i><i class="d">11</i><i class="d">12</i><i class="d">13</i><i class="d">14</i>
-        </div>
-        <div class="today">
-          <small>Desafio de hoje</small>
-          <b>Escolha 1 hábito e defina a versão mínima dele.</b>
-          <span class="ok">Feito na Virada ✓</span>
-        </div>
-        <div class="chips"><span>2 encontros ao vivo</span><span>Grupo fechado</span><span>Desafios diários</span></div>
-        <p class="from">Do automático <span>→</span> para a intenção</p>
-      </div>
-    </div>
-  </section>
 
   <!-- ===== VIRADA ===== -->
   <section class="virada" id="virada">
