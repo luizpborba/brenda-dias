@@ -161,8 +161,8 @@
   .float{position:absolute;display:flex;align-items:center;gap:11px;background:rgba(251,250,246,.97);border:1px solid var(--line);border-radius:18px;padding:10px 15px 10px 10px;box-shadow:var(--shadow);font-size:13px;color:var(--muted);line-height:1.25;z-index:4}
   .float b{display:block;color:var(--ink);font-size:15px;font-weight:700}
   .float img{width:38px;height:38px;object-fit:contain;flex:none}
-  .stage .float.a{top:-22px;left:24%}
-  .stage .float.b{bottom:46px;right:-18px}
+  .stage .float,.about figure .float{display:none}
+  .stage .photo{width:54%}
 
   .proof{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
   .proof span{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:14px;font-weight:600;color:var(--green2)}
@@ -285,8 +285,8 @@
   /* sobre */
   .about .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
   .about figure{position:relative}
-  .about figure .main{border-radius:var(--radius);width:100%;aspect-ratio:789/852;object-fit:cover;box-shadow:var(--shadow)}
-  .about figure .mini{position:absolute;right:-34px;bottom:-34px;width:40%;border-radius:22px;border:6px solid var(--bg);box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
+  .about figure .main{border-radius:var(--radius);width:74%;aspect-ratio:3/4;object-position:60% 40%;object-fit:cover;box-shadow:var(--shadow)}
+  .about figure .mini{position:absolute;right:0;bottom:0;width:25%;border-radius:18px;border:0;box-shadow:var(--shadow);aspect-ratio:4/5;object-fit:cover;object-position:50% 70%}
   .about figure .float{left:-22px;bottom:44px}
   .about h2{margin:18px 0 22px}
   .about p{color:var(--muted)}
@@ -367,12 +367,10 @@
     .hero{padding:32px 0 32px}
     .hero .wrap,.head,.about .wrap,.virada .top,.content .wrap{grid-template-columns:1fr}
     .head{gap:16px;margin-bottom:36px}
-    .stage{height:600px;max-width:420px;width:100%;margin:34px auto 0}
-    .stage .photo{width:80%;height:470px}
-    .stage .photo img{object-position:72% 30%}
-    .stage .phone{width:236px;transform:rotate(-5deg) scale(.62);transform-origin:bottom left}
-    .stage .float.a{top:-24px;left:12%}
-    .stage .float.b{right:-4px;bottom:44px}
+    .stage{height:auto;max-width:420px;width:100%;margin:34px auto 0}
+    .stage .photo{position:relative;width:100%;height:auto;aspect-ratio:4/5}
+    .stage .photo img{object-position:65% 30%}
+    .stage .phone{display:none}
     section{padding:80px 0}
     .ba{height:auto;box-shadow:none;border-radius:0;overflow:visible}
     .ba .side{position:relative;clip-path:none!important;border-radius:28px;overflow:hidden;margin-bottom:14px;box-shadow:var(--shadow)}
@@ -387,8 +385,9 @@
     .ticket{transform:none;padding:22px}
     .ticket .from{font-size:23px}
     .about .wrap{gap:60px}
-    .about figure{margin:0 12px}
-    .about figure .mini{right:-12px;bottom:-26px;width:34%}
+    .about figure{margin:0}
+    .about figure .main{width:100%;aspect-ratio:789/852}
+    .about figure .mini{display:none}
     .about figure .float{left:-12px;bottom:30px}
     .virada .top{gap:20px;margin-bottom:40px}
     .phones{margin-bottom:44px}
