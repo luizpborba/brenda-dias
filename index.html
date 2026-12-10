@@ -326,6 +326,8 @@
   .store small{display:block;font-size:10px;font-weight:500;color:#cfcfcf}
   .store svg{width:22px;height:22px}
   .store:hover{transform:translateY(-2px)}
+  .vidsec{padding:84px 0}
+  .vidsec .vid{margin-bottom:0}
   .vid{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;max-width:860px;margin:0 auto 56px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:36px 48px 36px 36px}
   .vid .phone{width:250px;aspect-ratio:auto;background:#0b0d0b}
   .vid .phone .scr{height:auto;aspect-ratio:9/16;border-radius:34px}
@@ -435,6 +437,7 @@
     .virada .top{gap:20px;margin-bottom:40px}
     .phones{margin-bottom:44px}
     .feats{grid-template-columns:1fr}
+    .vidsec{padding:60px 0}
     .vid{grid-template-columns:1fr;gap:28px;padding:28px 22px;text-align:center;justify-items:center}
     .vid ul{width:fit-content;margin:0 auto;text-align:left}
     .vid h3{font-size:25px}
@@ -549,6 +552,30 @@
   </div>
 
   <!-- ===== PILARES ===== -->
+  <!-- ===== VÍDEO ===== -->
+  <section class="virada vidsec">
+    <div class="wrap">
+      <div class="vid reveal" id="video">
+        <div class="phone">
+          <div class="scr">
+            <video id="vv" src="img/brenda-virada.mp4" poster="img/brenda-virada-capa.webp" preload="none" playsinline controlslist="nodownload" aria-label="Vídeo: a Brenda apresenta o app Virada"></video>
+            <button class="play" id="vplay" type="button" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><em>1:54 · com som</em></button>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Assista</span>
+          <h3>Eu te mostro a Virada por dentro.</h3>
+          <p>Em menos de dois minutos: por que eu criei o app e como ele ajuda a sair do automático, um passo de cada vez.</p>
+          <ul>
+            <li>Hábitos e lembretes no seu ritmo</li>
+            <li>Degraus e marcos para ver o progresso</li>
+            <li>Bloco de foco para se concentrar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="pilares">
     <div class="wrap">
       <div class="head reveal">
@@ -776,25 +803,6 @@
         <div class="feat"><img src="img/ico/habit-plan_day.webp" alt=""><div><b>Hábitos no seu ritmo</b><span>Metas pequenas, que cabem até no pior dia.</span></div></div>
         <div class="feat"><img src="img/ico/goal-consistency.webp" alt=""><div><b>Recomeçar faz parte</b><span>Acompanhe o progresso e recomece sem culpa.</span></div></div>
         <div class="feat"><img src="img/ico/goal-focus.webp" alt=""><div><b>Grátis para começar</b><span>E funciona até sem internet.</span></div></div>
-      </div>
-
-      <div class="vid reveal" id="video">
-        <div class="phone">
-          <div class="scr">
-            <video id="vv" src="img/brenda-virada.mp4" poster="img/brenda-virada-capa.webp" preload="none" playsinline controlslist="nodownload" aria-label="Vídeo: a Brenda apresenta o app Virada"></video>
-            <button class="play" id="vplay" type="button" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><em>1:54 · com som</em></button>
-          </div>
-        </div>
-        <div>
-          <span class="eyebrow">Assista</span>
-          <h3>Eu te mostro a Virada por dentro.</h3>
-          <p>Em menos de dois minutos: por que eu criei o app e como ele ajuda a sair do automático, um passo de cada vez.</p>
-          <ul>
-            <li>Hábitos e lembretes no seu ritmo</li>
-            <li>Degraus e marcos para ver o progresso</li>
-            <li>Bloco de foco para se concentrar</li>
-          </ul>
-        </div>
       </div>
 
       <div class="stores reveal">
