@@ -326,6 +326,24 @@
   .store small{display:block;font-size:10px;font-weight:500;color:#cfcfcf}
   .store svg{width:22px;height:22px}
   .store:hover{transform:translateY(-2px)}
+  .vid{display:grid;grid-template-columns:auto 1fr;gap:64px;align-items:center;max-width:860px;margin:0 auto 56px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:32px;padding:36px 48px 36px 36px}
+  .vid .phone{width:250px;aspect-ratio:auto;background:#0b0d0b}
+  .vid .phone .scr{height:auto;aspect-ratio:9/16;border-radius:34px}
+  .vid .phone::after{display:none}
+  .vid .scr{background:#0b0d0b}
+  .vid video{width:100%;height:100%;object-fit:cover;display:block;background:#0b0d0b}
+  .vid .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.35));border:0;border-radius:34px;cursor:pointer;color:#fff;font:inherit}
+  .vid .play span{width:72px;height:72px;border-radius:50%;background:rgba(251,250,246,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.6);transition:transform .2s}
+  .vid .play:hover span{transform:scale(1.07)}
+  .vid .play svg{width:26px;height:26px;margin-left:4px;fill:var(--green)}
+  .vid .play em{position:absolute;bottom:22px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.04em;opacity:.9}
+  .vid .play[hidden]{display:none}
+  .vid .eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--honey)}
+  .vid h3{color:#fff;font-size:30px;line-height:1.15;margin:10px 0 14px;font-weight:700}
+  .vid p{font-size:16px;margin:0 0 18px}
+  .vid ul{list-style:none;padding:0;margin:0;display:grid;gap:9px;font-size:15px}
+  .vid li{display:flex;gap:10px;align-items:center}
+  .vid li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--pista);flex:none}
   .virada .site{margin-left:8px;font-size:14px;color:var(--pista);border-bottom:1px solid rgba(200,212,155,.4)}
 
   /* conteúdo */
@@ -417,6 +435,9 @@
     .virada .top{gap:20px;margin-bottom:40px}
     .phones{margin-bottom:44px}
     .feats{grid-template-columns:1fr}
+    .vid{grid-template-columns:1fr;gap:28px;padding:28px 22px;text-align:center;justify-items:center}
+    .vid ul{width:fit-content;margin:0 auto;text-align:left}
+    .vid h3{font-size:25px}
     .content .wrap{gap:40px}
     .content .phone{margin:0 auto;width:270px;order:2}
     .feed{gap:8px}
@@ -757,6 +778,25 @@
         <div class="feat"><img src="img/ico/goal-focus.webp" alt=""><div><b>Grátis para começar</b><span>E funciona até sem internet.</span></div></div>
       </div>
 
+      <div class="vid reveal" id="video">
+        <div class="phone">
+          <div class="scr">
+            <video id="vv" src="img/brenda-virada.mp4" poster="img/brenda-virada-capa.webp" preload="none" playsinline controlslist="nodownload" aria-label="Vídeo: a Brenda apresenta o app Virada"></video>
+            <button class="play" id="vplay" type="button" aria-label="Assistir ao vídeo"><span><svg viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></span><em>1:54 · com som</em></button>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Assista</span>
+          <h3>Eu te mostro a Virada por dentro.</h3>
+          <p>Em menos de dois minutos: por que eu criei o app e como ele ajuda a sair do automático, um passo de cada vez.</p>
+          <ul>
+            <li>Hábitos e lembretes no seu ritmo</li>
+            <li>Degraus e marcos para ver o progresso</li>
+            <li>Bloco de foco para se concentrar</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="stores reveal">
         <a class="store" href="https://apps.apple.com/br/app/virada-h%C3%A1bitos-e-rotina/id6829908441" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.47.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.78.74 2.99.72 1.24-.02 2.02-1.12 2.77-2.23.88-1.28 1.24-2.52 1.26-2.59-.03-.01-2.4-.92-2.41-3.67zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
@@ -869,6 +909,11 @@
     const step = () => { t += 1; const v = 50 + Math.sin(t / 18) * 18 * Math.max(0, 1 - t / 110); set(v); range.value = v; if (t < 110) requestAnimationFrame(step); else { set(50); range.value = 50; } };
     requestAnimationFrame(step);
   }), {threshold:.5}).observe(ba);
+</script>
+<script>
+  (function(){var v=document.getElementById('vv'),b=document.getElementById('vplay');if(!v||!b)return;
+    b.addEventListener('click',function(){b.hidden=true;v.controls=true;v.play();});
+    v.addEventListener('ended',function(){v.controls=false;b.hidden=false;v.load();});})();
 </script>
 </body>
 </html>
