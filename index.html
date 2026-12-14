@@ -398,37 +398,133 @@
   .bob.d2{animation-delay:-3s}
   @keyframes bob{50%{translate:0 -8px}}
 
-  /* ===== JORNADA VIRADA (turma) ===== */
-  .jornada{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .jornada .pilares3{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-  .jornada .pilares3 span{padding:8px 16px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em}
-  .jornada .pilares3 span:nth-child(2){background:var(--green2)}
-  .jornada .pilares3 span:nth-child(3){background:var(--olive)}
-  .j-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
-  .j-num{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
-  .j-num b{display:block;font-size:40px;line-height:1;font-weight:800;color:var(--green);letter-spacing:-.03em;margin-bottom:8px}
-  .j-num span{font-size:15px;color:var(--muted)}
-  .j-num img{width:44px;height:44px;margin-bottom:10px}
-  .j-aulas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:56px}
-  .j-aula{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
-  .j-aula .n{font-size:13px;font-weight:700;color:var(--honey);text-transform:uppercase;letter-spacing:.08em}
-  .j-aula h3{font-size:24px;letter-spacing:-.02em;margin:6px 0 14px}
-  .j-aula ul{list-style:none;display:grid;gap:10px}
-  .j-aula li{position:relative;padding-left:28px;font-size:15.5px;color:var(--ink2)}
-  .j-aula li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--pista)}
-  .j-aula .pratica{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--paper);border:1px dashed var(--sage);font-size:15px;color:var(--ink2)}
-  .j-aula .pratica b{color:var(--green)}
-  .j-desafios{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 56px;max-width:900px}
-  .j-desafios span{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--green2)}
-  .j-desafios span i{font-style:normal;color:var(--honey);margin-right:6px}
-  .j-cta{text-align:center;background:var(--green);color:#c9d2c4;border-radius:var(--radius);padding:48px 24px;box-shadow:var(--shadow)}
-  .j-cta h3{color:#fff;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;margin-bottom:10px}
-  .j-cta p{margin:0 auto 24px;max-width:520px}
-  .j-cta .btn{background:var(--pista);color:var(--green);font-size:16px;padding:17px 30px}
-  .j-cta .btn:hover{background:#fff;transform:translateY(-2px)}
-  .j-cta small{display:block;margin-top:14px;font-size:14px;color:var(--sage)}
-  @media (max-width:960px){.j-nums{grid-template-columns:1fr 1fr}.j-aulas{grid-template-columns:1fr}}
-  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee .track,.bob{animation:none}}
+
+  /* ===== JORNADA VIRADA (turma; sem data de propósito) ===== */
+  .jor{background:var(--green);color:#c9d2c4;position:relative;overflow:hidden;isolation:isolate}
+  .jor::before{content:"";position:absolute;left:-15%;top:-10%;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,212,155,.16),transparent);z-index:-1}
+  .jor::after{content:"";position:absolute;right:-12%;bottom:-20%;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(227,164,64,.13),transparent);z-index:-1}
+  .jor h2,.jor h3{color:#fff}
+  .jor-badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:600;color:var(--pista)}
+  .jor-badge i{width:8px;height:8px;border-radius:50%;background:var(--honey);box-shadow:0 0 0 0 rgba(227,164,64,.7);animation:jpulse 2s infinite}
+  @keyframes jpulse{70%{box-shadow:0 0 0 10px rgba(227,164,64,0)}100%{box-shadow:0 0 0 0 rgba(227,164,64,0)}}
+  .jor-top{display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+  .jor-top h2{font-size:clamp(44px,6.2vw,84px);letter-spacing:-.045em;line-height:.98;margin:22px 0 18px}
+  .jor-top h2 .hand{color:var(--pista);font-size:1.12em;letter-spacing:0;display:inline-block;transform:rotate(-3deg)}
+  .jor-lead{font-size:clamp(18px,1.6vw,21px);color:#dfe5d8;max-width:520px;margin-bottom:30px}
+  .jor-lead b{color:#fff}
+  .jor-steps{list-style:none;display:grid;gap:0;margin-bottom:34px;max-width:520px}
+  .jor-steps li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start;position:relative;padding-bottom:18px}
+  .jor-steps li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:2px;width:2px;background:linear-gradient(var(--pista),rgba(200,212,155,.15))}
+  .jor-steps .dot{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:var(--green);background:var(--pista)}
+  .jor-steps li:nth-child(2) .dot{background:#d9e2b4}
+  .jor-steps li:nth-child(3) .dot{background:var(--honey)}
+  .jor-steps b{display:block;color:#fff;font-size:18px;letter-spacing:-.01em;margin-top:1px}
+  .jor-steps span{font-size:15px;color:#b9c4b4;line-height:1.45;display:block}
+  .jor-ctas{display:flex;flex-wrap:wrap;gap:12px}
+  .btn-pista{background:var(--pista);color:var(--green);font-weight:700}
+  .btn-pista:hover{background:#fff;transform:translateY(-2px);box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+  .btn-line{border:1px solid rgba(255,255,255,.25);color:#fff}
+  .btn-line:hover{background:rgba(255,255,255,.08);transform:translateY(-2px)}
+  .jor-photo{position:relative;margin:0}
+  .jor-photo .ph{border-radius:36px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 80px -40px rgba(0,0,0,.7);border:1px solid rgba(255,255,255,.12)}
+  .jor-photo .ph img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+  .jor-chip{position:absolute;display:flex;align-items:center;gap:12px;padding:12px 16px 12px 12px;border-radius:20px;background:rgba(251,250,246,.96);color:var(--ink);box-shadow:0 24px 40px -20px rgba(0,0,0,.55);font-size:14px;line-height:1.25}
+  .jor-chip b{display:block;font-size:16px;color:var(--green)}
+  .jor-chip .ic{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:var(--green);color:var(--pista);flex:none}
+  .jor-chip .ic svg{width:20px;height:20px}
+  .jor-chip.c1{left:-28px;top:12%}
+  .jor-chip.c2{right:-22px;top:46%}
+  .jor-chip.c3{left:6%;bottom:-22px}
+  .jor-chip .live{width:8px;height:8px;border-radius:50%;background:#e5484d;display:inline-block;margin-right:6px;animation:jpulse 2s infinite}
+
+  .jor-perks{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:110px 0 0}
+  .jor-perk{padding:26px 24px;border-radius:24px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);transition:transform .25s,background .25s}
+  .jor-perk:hover{transform:translateY(-4px);background:rgba(255,255,255,.08)}
+  .jor-perk .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:rgba(200,212,155,.14);color:var(--pista);margin-bottom:18px}
+  .jor-perk .ic svg{width:24px;height:24px}
+  .jor-perk .ic img{width:30px;height:30px;border-radius:8px}
+  .jor-perk b{display:block;color:#fff;font-size:18px;letter-spacing:-.01em;margin-bottom:6px}
+  .jor-perk p{font-size:15px;color:#b9c4b4;line-height:1.5}
+
+  .jor-sub{text-align:center;max-width:680px;margin:110px auto 48px}
+  .jor-sub .k{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--honey)}
+  .jor-sub h3{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.035em;line-height:1.05;margin:10px 0 12px}
+  .jor-sub p{color:#b9c4b4;font-size:17px}
+
+  .jor-path{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:18px;align-items:stretch;position:relative}
+  .jor-enc{background:var(--paper);color:var(--ink2);border-radius:30px;padding:32px 28px;display:flex;flex-direction:column;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+  .jor-enc .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .jor-enc .num{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--sage)}
+  .jor-enc .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 11px;border-radius:999px;background:var(--bg);color:var(--green2)}
+  .jor-enc .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:#e5484d}
+  .jor-enc .fase{font-size:13px;font-weight:700;color:var(--olive);text-transform:uppercase;letter-spacing:.08em}
+  .jor-enc h4{font-size:24px;line-height:1.12;letter-spacing:-.025em;color:var(--ink);font-weight:800;margin:4px 0 16px}
+  .jor-enc ul{list-style:none;display:grid;gap:10px;margin-bottom:20px}
+  .jor-enc li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15px;line-height:1.45}
+  .jor-enc li svg{width:22px;height:22px;padding:4px;border-radius:50%;background:var(--pista);color:var(--green);stroke-width:3}
+  .jor-enc .pr{margin-top:auto;padding:16px 18px;border-radius:20px;background:var(--green);color:#dfe5d8;font-size:14.5px;line-height:1.45}
+  .jor-enc .pr b{display:block;color:var(--pista);font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .jor-mid{border-radius:30px;padding:32px 26px;background:linear-gradient(160deg,rgba(200,212,155,.16),rgba(255,255,255,.04));border:1px solid rgba(200,212,155,.25);display:flex;flex-direction:column}
+  .jor-mid .k{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pista)}
+  .jor-mid h4{color:#fff;font-size:24px;line-height:1.12;letter-spacing:-.025em;font-weight:800;margin:6px 0 8px}
+  .jor-mid > p{font-size:15px;color:#b9c4b4;margin-bottom:18px}
+  .jor-days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-bottom:20px}
+  .jor-days i{aspect-ratio:1;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;color:var(--pista);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+  .jor-days i:nth-child(-n+5){background:var(--pista);color:var(--green);border-color:transparent}
+  .jor-ch{list-style:none;display:grid;gap:8px}
+  .jor-ch li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);color:#eef2e8;font-size:14.5px;font-weight:600}
+  .jor-ch li em{font-style:normal;font-size:12px;font-weight:700;color:var(--green);background:var(--pista);border-radius:8px;padding:2px 7px}
+  .jor-ch li.more{background:none;color:var(--pista);font-weight:600;padding-left:4px}
+
+  .jor-final{margin-top:110px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding:34px 38px;border-radius:32px;background:var(--paper);color:var(--ink2);box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+  .jor-final img{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--pista)}
+  .jor-final h3{color:var(--ink);font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+  .jor-final p{font-size:16px;color:var(--muted)}
+  .jor-final .btn{font-size:16px;padding:18px 28px;white-space:nowrap}
+  .jor-final .btn svg{width:18px;height:18px}
+
+  @media (max-width:1080px){
+    .jor-top{gap:44px}
+    .jor-perks{grid-template-columns:repeat(2,1fr)}
+    .jor-path{grid-template-columns:1fr 1fr}
+    .jor-mid{grid-column:1/-1;order:3;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;align-content:start}
+    .jor-mid .k,.jor-mid h4,.jor-mid > p{grid-column:1/-1}
+    .jor-days{align-self:start}
+  }
+  @media (max-width:960px){
+    .jor-top{grid-template-columns:1fr}
+    .jor-photo{max-width:440px;width:100%;margin:10px auto 30px}
+    .jor-chip.c1{left:-8px}.jor-chip.c2{right:-8px}
+    .jor-perks,.jor-sub,.jor-final{margin-top:80px}
+    .jor-final{grid-template-columns:auto 1fr;padding:28px}
+    .jor-final .btn{grid-column:1/-1;justify-content:center}
+  }
+  @media (max-width:640px){
+    .jor-top h2{margin-top:18px}
+    .jor-ctas .btn{width:100%;justify-content:center}
+    .jor-chip{padding:10px 12px 10px 10px;font-size:13px;border-radius:16px}
+    .jor-chip .ic{width:34px;height:34px;border-radius:11px}
+    .jor-chip b{font-size:14.5px}
+    .jor-chip.c2{top:52%}
+    .jor-perks{grid-template-columns:1fr;gap:10px}
+    .jor-perk{display:grid;grid-template-columns:48px 1fr;column-gap:16px;padding:18px}
+    .jor-perk .ic{grid-row:1/3;margin:0}
+    .jor-path{grid-template-columns:1fr}
+    .jor-mid{order:0;display:flex}
+    .jor-days{align-self:stretch}
+    .jor-enc,.jor-mid{padding:26px 22px;border-radius:26px}
+    .jor-days{gap:5px}
+    .jor-final{grid-template-columns:1fr;text-align:center;justify-items:center;padding:30px 22px}
+    .jor-final .btn{width:100%;white-space:normal}
+  }
+
+  .jor-bar{display:block;background:var(--honey);color:var(--green);text-align:center;font-size:14.5px;font-weight:700;padding:10px 16px;line-height:1.35;position:relative;z-index:60}
+  .jor-bar span{opacity:.85;font-weight:600}
+  .jor-bar u{text-decoration:none;display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:3px 12px;border-radius:999px;background:var(--green);color:#fff;font-size:13px}
+  .jor-bar:hover u{background:var(--green2)}
+  .nav a.nav-jor{color:var(--green);font-weight:700;background:var(--pista);padding:6px 14px;border-radius:999px}
+  @media (max-width:640px){.jor-bar{font-size:13.5px}.jor-bar span{display:none}.jor-bar u{margin-left:6px}}
+  @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee .track,.bob,.jor-badge i,.jor-chip .live{animation:none}}
 
   @media (max-width:1080px){
     .pillars{grid-template-columns:repeat(2,1fr)}
@@ -506,11 +602,12 @@
 </head>
 <body>
 
+<a class="jor-bar" href="#jornada">✦ Jornada Virada · primeira turma <span>· 14 dias para sair do automático</span><u>Quero entrar →</u></a>
 <header id="top">
   <nav class="wrap nav" aria-label="Principal">
     <a class="logo" href="#top"><img class="mark" src="img/brenda-avatar.webp" alt="" width="40" height="40">Brenda Dias</a>
     <ul>
-      <li><a href="#jornada">Jornada</a></li>
+      <li><a class="nav-jor" href="#jornada">Jornada Virada</a></li>
       <li><a href="#pilares">Pilares</a></li>
       <li><a href="#antes-depois">Antes e depois</a></li>
       <li><a href="#sobre">Quem sou</a></li>
@@ -584,6 +681,89 @@
   </div>
 
   <!-- ===== PILARES ===== -->
+  <!-- ===== JORNADA VIRADA (turma; sem data de propósito, para não precisar trocar) ===== -->
+  <section class="jor" id="jornada">
+    <div class="wrap">
+      <div class="jor-top">
+        <div class="reveal">
+          <span class="jor-badge"><i></i>Primeira turma · inscrições abertas</span>
+          <h2>Jornada <span class="hand">Virada</span></h2>
+          <p class="jor-lead"><b>14 dias para sair do automático</b> e começar a construir uma rotina com intenção. Comigo, ao vivo, e com um grupo que caminha junto.</p>
+          <ol class="jor-steps">
+            <li><span class="dot">1</span><div><b>Consciência</b><span>Entender por que a rotina não para de pé.</span></div></li>
+            <li><span class="dot">2</span><div><b>Direção</b><span>Escolher o que importa, sem tentar mudar tudo.</span></div></li>
+            <li><span class="dot">3</span><div><b>Ação</b><span>Um passo pequeno por dia, com constância.</span></div></li>
+          </ol>
+          <div class="jor-ctas">
+            <a class="btn btn-pista" href="https://ig.me/m/brendaah_diass" target="_blank" rel="noopener">Entrar na primeira turma <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="btn btn-line" href="#jornada-como">Como funciona</a>
+          </div>
+        </div>
+        <figure class="jor-photo reveal">
+          <div class="ph"><img src="img/brenda-praia.webp" alt="Brenda caminhando na praia" loading="lazy"></div>
+          <div class="jor-chip c1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-3v10L15 14"/><rect x="3" y="6" width="12" height="12" rx="3"/></svg></span><span><b><span class="live"></span>2 encontros</b>ao vivo comigo</span></div>
+          <div class="jor-chip c2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 10h18M8 2v4M16 2v4"/></svg></span><span><b>14 dias</b>de jornada</span></div>
+          <div class="jor-chip c3"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M15.5 14.2c3 .1 5.5 2.6 5.5 5.8"/></svg></span><span><b>Grupo fechado</b>desafio todo dia</span></div>
+        </figure>
+      </div>
+
+      <div class="jor-perks">
+        <div class="jor-perk reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.5-3v10L15 14"/><rect x="3" y="6" width="12" height="12" rx="3"/></svg></span><b>2 encontros ao vivo</b><p>Um para começar com clareza, outro para seguir depois da jornada.</p></div>
+        <div class="jor-perk reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></span><b>14 dias de jornada</b><p>Um mini desafio por dia, do tamanho da vida real.</p></div>
+        <div class="jor-perk reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span><b>Grupo fechado</b><p>Gente caminhando junto, trocando e se apoiando.</p></div>
+        <div class="jor-perk reveal"><span class="ic"><img src="img/virada-icon.webp" alt=""></span><b>A Virada no bolso</b><p>O app é a ferramenta principal: hábitos, lembretes e foco.</p></div>
+      </div>
+
+      <div class="jor-sub reveal" id="jornada-como">
+        <span class="k">Como funciona</span>
+        <h3>Do primeiro passo ao plano de continuidade</h3>
+        <p>Dois encontros ao vivo e, entre eles, a jornada no dia a dia.</p>
+      </div>
+
+      <div class="jor-path">
+        <article class="jor-enc reveal">
+          <div class="top"><span class="num">01</span><span class="tag">Ao vivo</span></div>
+          <span class="fase">Consciência</span>
+          <h4>O começo da sua virada</h4>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Os hábitos que estão sabotando a sua rotina</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Querer mudar × estar disposta a agir</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Prioridades reais, sem mudar tudo de uma vez</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Um planejamento possível para a sua realidade</span></li></ul>
+          <div class="pr"><b>Na prática</b>Você configura seus primeiros hábitos na Virada e define comigo 3 prioridades para os 14 dias.</div>
+        </article>
+
+        <div class="jor-mid reveal">
+          <span class="k">Entre os encontros</span>
+          <h4>14 dias, um desafio por dia</h4>
+          <p>No grupo fechado, um mini desafio novo a cada dia.</p>
+          <div class="jor-days" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i><i>13</i><i>14</i></div>
+          <ul class="jor-ch">
+            <li><em>✓</em>Manhã com intenção</li>
+            <li><em>✓</em>Bloco de foco de 25 minutos</li>
+            <li><em>✓</em>Organizar a sua vida</li>
+            <li><em>✓</em>Cuidar de você</li>
+            <li><em>✓</em>Desenvolvimento pessoal</li>
+            <li class="more">e muito mais até o fim da jornada</li>
+          </ul>
+        </div>
+
+        <article class="jor-enc reveal">
+          <div class="top"><span class="num">02</span><span class="tag">Ao vivo</span></div>
+          <span class="fase">Direção e ação</span>
+          <h4>Constância sem depender de motivação</h4>
+          <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>O que mudou nesses dias</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Por que motivação não sustenta constância</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Como lidar com os dias improdutivos</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg><span>Seu planejamento dos próximos 30 dias</span></li></ul>
+          <div class="pr"><b>Na prática</b>Você monta o seu plano de continuidade, com hábitos, metas e prioridades para seguir depois da jornada.</div>
+        </article>
+      </div>
+
+      <div class="jor-final reveal">
+        <img src="img/brenda-avatar.webp" alt="Brenda Dias" width="84" height="84" loading="lazy">
+        <div>
+          <h3>Vamos juntas nessa jornada?</h3>
+          <p>Me chame no direct e eu te conto tudo sobre a primeira turma.</p>
+        </div>
+        <a class="btn btn-green" href="https://ig.me/m/brendaah_diass" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg> Entrar na primeira turma</a>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== VÍDEO ===== -->
   <section class="virada vidsec">
     <div class="wrap">
@@ -604,71 +784,6 @@
             <li>Bloco de foco para se concentrar</li>
           </ul>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== JORNADA VIRADA (turma, sem data de propósito) ===== -->
-  <section class="jornada" id="jornada">
-    <div class="wrap">
-      <div class="head reveal">
-        <div>
-          <span class="badge">Inscrições abertas · primeira turma</span>
-          <h2 class="h2">Jornada Virada. <span class="soft">14 dias para sair do automático.</span></h2>
-          <div class="pilares3"><span>Consciência</span><span>Direção</span><span>Ação</span></div>
-        </div>
-        <p>Catorze dias para sair do automático e começar a construir uma rotina com intenção. Comigo, ao vivo, com um grupo que caminha junto e com a Virada como ferramenta do dia a dia.</p>
-      </div>
-
-      <div class="j-nums reveal">
-        <div class="j-num"><b>2</b><span>encontros ao vivo comigo</span></div>
-        <div class="j-num"><b>14</b><span>dias de jornada, um passo por dia</span></div>
-        <div class="j-num"><img src="img/ico/goal-consistency.webp" alt=""><span>Grupo fechado com desafios diários</span></div>
-        <div class="j-num"><img src="img/virada-icon.webp" alt="" style="border-radius:12px"><span>A Virada como ferramenta principal</span></div>
-      </div>
-
-      <div class="j-aulas">
-        <div class="j-aula reveal">
-          <span class="n">Encontro 1 · Consciência</span>
-          <h3>O começo da sua virada</h3>
-          <ul>
-            <li>Os hábitos que estão sabotando a sua rotina</li>
-            <li>A diferença entre querer mudar e estar disposta a agir</li>
-            <li>Prioridades e objetivos reais, sem tentar mudar tudo de uma vez</li>
-            <li>Um planejamento possível para a sua realidade</li>
-          </ul>
-          <div class="pratica"><b>Na prática:</b> você configura os seus primeiros hábitos na Virada e define comigo as três prioridades dos próximos 14 dias.</div>
-        </div>
-        <div class="j-aula reveal">
-          <span class="n">Encontro 2 · Direção e ação</span>
-          <h3>Constância que não depende de motivação</h3>
-          <ul>
-            <li>O que mudou nesses dias</li>
-            <li>Por que a motivação não pode ser a base da constância</li>
-            <li>Como lidar com os dias improdutivos e continuar</li>
-            <li>Como planejar os próximos 30 dias depois da jornada</li>
-          </ul>
-          <div class="pratica"><b>Na prática:</b> você monta o seu plano de continuidade, com hábitos, metas e prioridades para seguir depois dos 14 dias.</div>
-        </div>
-      </div>
-
-      <div class="head center reveal" style="margin-bottom:28px">
-        <h3 class="h3" style="font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em">Um mini desafio por dia no grupo</h3>
-      </div>
-      <div class="j-desafios reveal">
-        <span><i>☀</i>Manhã com intenção</span>
-        <span><i>⏱</i>Bloco de foco de 25 minutos</span>
-        <span><i>✓</i>Organizar a sua vida</span>
-        <span><i>♡</i>Cuidar de você</span>
-        <span><i>✦</i>Desenvolvimento pessoal</span>
-        <span><i>+</i>e muito mais</span>
-      </div>
-
-      <div class="j-cta reveal">
-        <h3>Vamos juntas nessa jornada?</h3>
-        <p>Me chame no direct e eu te conto tudo sobre a primeira turma.</p>
-        <a class="btn" href="https://ig.me/m/brendaah_diass" target="_blank" rel="noopener">Entrar na primeira turma</a>
-        <small>Você fala direto comigo pelo Instagram.</small>
       </div>
     </div>
   </section>
