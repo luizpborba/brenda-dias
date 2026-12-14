@@ -397,6 +397,37 @@
   .bob{animation:bob 6s ease-in-out infinite}
   .bob.d2{animation-delay:-3s}
   @keyframes bob{50%{translate:0 -8px}}
+
+  /* ===== JORNADA VIRADA (turma) ===== */
+  .jornada{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .jornada .pilares3{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+  .jornada .pilares3 span{padding:8px 16px;border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:14px;letter-spacing:.02em}
+  .jornada .pilares3 span:nth-child(2){background:var(--green2)}
+  .jornada .pilares3 span:nth-child(3){background:var(--olive)}
+  .j-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:56px}
+  .j-num{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .j-num b{display:block;font-size:40px;line-height:1;font-weight:800;color:var(--green);letter-spacing:-.03em;margin-bottom:8px}
+  .j-num span{font-size:15px;color:var(--muted)}
+  .j-num img{width:44px;height:44px;margin-bottom:10px}
+  .j-aulas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:56px}
+  .j-aula{background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);padding:30px 28px}
+  .j-aula .n{font-size:13px;font-weight:700;color:var(--honey);text-transform:uppercase;letter-spacing:.08em}
+  .j-aula h3{font-size:24px;letter-spacing:-.02em;margin:6px 0 14px}
+  .j-aula ul{list-style:none;display:grid;gap:10px}
+  .j-aula li{position:relative;padding-left:28px;font-size:15.5px;color:var(--ink2)}
+  .j-aula li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--pista)}
+  .j-aula .pratica{margin-top:18px;padding:16px 18px;border-radius:18px;background:var(--paper);border:1px dashed var(--sage);font-size:15px;color:var(--ink2)}
+  .j-aula .pratica b{color:var(--green)}
+  .j-desafios{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 auto 56px;max-width:900px}
+  .j-desafios span{padding:10px 16px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:15px;font-weight:600;color:var(--green2)}
+  .j-desafios span i{font-style:normal;color:var(--honey);margin-right:6px}
+  .j-cta{text-align:center;background:var(--green);color:#c9d2c4;border-radius:var(--radius);padding:48px 24px;box-shadow:var(--shadow)}
+  .j-cta h3{color:#fff;font-size:clamp(26px,3vw,36px);letter-spacing:-.03em;margin-bottom:10px}
+  .j-cta p{margin:0 auto 24px;max-width:520px}
+  .j-cta .btn{background:var(--pista);color:var(--green);font-size:16px;padding:17px 30px}
+  .j-cta .btn:hover{background:#fff;transform:translateY(-2px)}
+  .j-cta small{display:block;margin-top:14px;font-size:14px;color:var(--sage)}
+  @media (max-width:960px){.j-nums{grid-template-columns:1fr 1fr}.j-aulas{grid-template-columns:1fr}}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.marquee .track,.bob{animation:none}}
 
   @media (max-width:1080px){
@@ -479,6 +510,7 @@
   <nav class="wrap nav" aria-label="Principal">
     <a class="logo" href="#top"><img class="mark" src="img/brenda-avatar.webp" alt="" width="40" height="40">Brenda Dias</a>
     <ul>
+      <li><a href="#jornada">Jornada</a></li>
       <li><a href="#pilares">Pilares</a></li>
       <li><a href="#antes-depois">Antes e depois</a></li>
       <li><a href="#sobre">Quem sou</a></li>
@@ -498,9 +530,9 @@
         <h1>Da intenção ao hábito que <span class="hand">vira rotina.</span></h1>
         <p class="lead">Eu ajudo você a sair da intenção e construir hábitos que transformam a sua rotina, com fé como fundamento e um passo pequeno de cada vez.</p>
         <div class="ctas">
-          <a class="btn btn-green" href="https://www.instagram.com/brendaah_diass/" target="_blank" rel="noopener">Me acompanhe no Instagram
+          <a class="btn btn-green" href="#jornada">Entrar na primeira turma</a>
+          <a class="btn btn-ghost" href="https://www.instagram.com/brendaah_diass/" target="_blank" rel="noopener">Me acompanhe no Instagram
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghost" href="#virada">Conheça a Virada</a>
         </div>
         <div class="people">
           <span class="av"><img src="img/brenda-hero.webp" alt=""></span>
@@ -572,6 +604,71 @@
             <li>Bloco de foco para se concentrar</li>
           </ul>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== JORNADA VIRADA (turma, sem data de propósito) ===== -->
+  <section class="jornada" id="jornada">
+    <div class="wrap">
+      <div class="head reveal">
+        <div>
+          <span class="badge">Inscrições abertas · primeira turma</span>
+          <h2 class="h2">Jornada Virada. <span class="soft">14 dias para sair do automático.</span></h2>
+          <div class="pilares3"><span>Consciência</span><span>Direção</span><span>Ação</span></div>
+        </div>
+        <p>Catorze dias para sair do automático e começar a construir uma rotina com intenção. Comigo, ao vivo, com um grupo que caminha junto e com a Virada como ferramenta do dia a dia.</p>
+      </div>
+
+      <div class="j-nums reveal">
+        <div class="j-num"><b>2</b><span>encontros ao vivo comigo</span></div>
+        <div class="j-num"><b>14</b><span>dias de jornada, um passo por dia</span></div>
+        <div class="j-num"><img src="img/ico/goal-consistency.webp" alt=""><span>Grupo fechado com desafios diários</span></div>
+        <div class="j-num"><img src="img/virada-icon.webp" alt="" style="border-radius:12px"><span>A Virada como ferramenta principal</span></div>
+      </div>
+
+      <div class="j-aulas">
+        <div class="j-aula reveal">
+          <span class="n">Encontro 1 · Consciência</span>
+          <h3>O começo da sua virada</h3>
+          <ul>
+            <li>Os hábitos que estão sabotando a sua rotina</li>
+            <li>A diferença entre querer mudar e estar disposta a agir</li>
+            <li>Prioridades e objetivos reais, sem tentar mudar tudo de uma vez</li>
+            <li>Um planejamento possível para a sua realidade</li>
+          </ul>
+          <div class="pratica"><b>Na prática:</b> você configura os seus primeiros hábitos na Virada e define comigo as três prioridades dos próximos 14 dias.</div>
+        </div>
+        <div class="j-aula reveal">
+          <span class="n">Encontro 2 · Direção e ação</span>
+          <h3>Constância que não depende de motivação</h3>
+          <ul>
+            <li>O que mudou nesses dias</li>
+            <li>Por que a motivação não pode ser a base da constância</li>
+            <li>Como lidar com os dias improdutivos e continuar</li>
+            <li>Como planejar os próximos 30 dias depois da jornada</li>
+          </ul>
+          <div class="pratica"><b>Na prática:</b> você monta o seu plano de continuidade, com hábitos, metas e prioridades para seguir depois dos 14 dias.</div>
+        </div>
+      </div>
+
+      <div class="head center reveal" style="margin-bottom:28px">
+        <h3 class="h3" style="font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em">Um mini desafio por dia no grupo</h3>
+      </div>
+      <div class="j-desafios reveal">
+        <span><i>☀</i>Manhã com intenção</span>
+        <span><i>⏱</i>Bloco de foco de 25 minutos</span>
+        <span><i>✓</i>Organizar a sua vida</span>
+        <span><i>♡</i>Cuidar de você</span>
+        <span><i>✦</i>Desenvolvimento pessoal</span>
+        <span><i>+</i>e muito mais</span>
+      </div>
+
+      <div class="j-cta reveal">
+        <h3>Vamos juntas nessa jornada?</h3>
+        <p>Me chame no direct e eu te conto tudo sobre a primeira turma.</p>
+        <a class="btn" href="https://ig.me/m/brendaah_diass" target="_blank" rel="noopener">Entrar na primeira turma</a>
+        <small>Você fala direto comigo pelo Instagram.</small>
       </div>
     </div>
   </section>
